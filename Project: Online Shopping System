@@ -1,0 +1,174 @@
+PROJECT: ONLINE SHOPPING SYSTEM OF OOP:
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Product {
+    int id;
+    String name;
+    double price;
+
+    Product(int id, String name, double price) {
+        this.id = id;
+        this.name = name;
+        this.price = price;
+    }
+}
+
+public class Main {
+
+    static Scanner sc = new Scanner(System.in);
+
+    static ArrayList<Product> products = new ArrayList<>();
+    static ArrayList<Product> cart = new ArrayList<>();
+
+    public static void main(String[] args) {
+
+        products.add(new Product(1, "Laptop", 80000));
+        products.add(new Product(2, "Mobile", 35000));
+        products.add(new Product(3, "Headphones", 2500));
+        products.add(new Product(4, "Keyboard", 1500));
+        products.add(new Product(5, "Mouse", 1000));
+
+        int choice;
+
+        do {
+            System.out.println("\n===== ONLINE SHOPPING SYSTEM =====");
+            System.out.println("1. View Products");
+            System.out.println("2. Add to Cart");
+            System.out.println("3. View Cart");
+            System.out.println("4. Remove Product");
+            System.out.println("5. Checkout");
+            System.out.println("6. Exit");
+
+            System.out.print("Enter Choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    viewProducts();
+                    break;
+
+                case 2:
+                    addToCart();
+                    break;
+
+                case 3:
+                    viewCart();
+                    break;
+
+                case 4:
+                    removeProduct();
+                    break;
+
+                case 5:
+                    checkout();
+                    break;
+
+                case 6:
+                    System.out.println("Thank you for shopping!");
+                    break;
+
+                default:
+                    System.out.println("Invalid Choice!");
+            }
+
+        } while (choice != 6);
+    }
+
+    static void viewProducts() {
+
+        System.out.println("\n--- Available Products ---");
+
+        for (Product p : products) {
+            System.out.println(
+                p.id + ". " + p.name + " - Rs. " + p.price
+            );
+        }
+    }
+
+    static void addToCart() {
+
+        viewProducts();
+
+        System.out.print("\nEnter Product ID: ");
+        int id = sc.nextInt();
+
+        for (Product p : products) {
+
+            if (p.id == id) {
+                cart.add(p);
+                System.out.println("Product Added to Cart!");
+                return;
+            }
+        }
+
+        System.out.println("Product Not Found!");
+    }
+
+    static void viewCart() {
+
+        if (cart.isEmpty()) {
+            System.out.println("Your Cart is Empty!");
+            return;
+        }
+
+        double total = 0;
+
+        System.out.println("\n--- Shopping Cart ---");
+
+        for (Product p : cart) {
+            System.out.println(p.name + " - Rs. " + p.price);
+            total += p.price;
+        }
+
+        System.out.println("Total: Rs. " + total);
+    }
+
+    static void removeProduct() {
+
+        viewCart();
+
+        if (cart.isEmpty()) {
+            return;
+        }
+
+        System.out.print("Enter Product ID to Remove: ");
+        int id = sc.nextInt();
+
+        for (int i = 0; i < cart.size(); i++) {
+
+            if (cart.get(i).id == id) {
+                cart.remove(i);
+                System.out.println("Product Removed!");
+                return;
+            }
+        }
+
+        System.out.println("Product Not Found in Cart!");
+    }
+
+    static void checkout() {
+
+        if (cart.isEmpty()) {
+            System.out.println("Cart is Empty!");
+            return;
+        }
+
+        double total = 0;
+
+        System.out.println("\n===== FINAL BILL =====");
+
+        for (Product p : cart) {
+            System.out.println(p.name + " Rs. " + p.price);
+            total += p.price;
+        }
+
+        System.out.println("----------------------");
+        System.out.println("Total Amount: Rs. " + total);
+        System.out.println("Order Placed Successfully!");
+
+        cart.clear();
+    }
+}
